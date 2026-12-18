@@ -1,0 +1,46 @@
+name: Validate MTLI Foundation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mtli-foundation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate metadata and offline tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install schema validator
+        run: python -m pip install --disable-pip-version-check "jsonschema>=4.21,<5"
+
+      - name: Validate component registry against JSON Schema
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          schema = json.loads(Path("schemas/component.schema.json").read_text(encoding="utf-8"))
+          registry = json.loads(Path("components/registry.json").read_text(encoding="utf-8"))
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(registry)
+          print("Component registry conforms to its Draft 2020-12 schema.")
+          PY
+
+      - name: Run offline registry tests
+        run: python -m unittest discover -s tests -v
