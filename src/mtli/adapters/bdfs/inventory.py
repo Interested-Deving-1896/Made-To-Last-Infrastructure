@@ -53,8 +53,10 @@ def normalize_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(manifest_id, str) or not _MANIFEST_ID.fullmatch(manifest_id):
         raise ManifestError("manifest_id is invalid")
     root_kind = manifest.get("root_kind")
-    if root_kind not in ROOT_KINDS:
+    if not isinstance(root_kind, str) or root_kind not in ROOT_KINDS:
         raise ManifestError("root_kind is not supported")
+    if "profile_id" in manifest and not isinstance(manifest["profile_id"], str):
+        raise ManifestError("profile_id must be a string")
     entries = manifest.get("entries")
     if not isinstance(entries, list):
         raise ManifestError("entries must be an array")
@@ -73,7 +75,7 @@ def normalize_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
         seen_paths.add(path)
 
         kind = entry.get("type")
-        if kind not in ENTRY_TYPES:
+        if not isinstance(kind, str) or kind not in ENTRY_TYPES:
             raise ManifestError(f"entry {index} has an unsupported type")
         mode = entry.get("mode")
         if not isinstance(mode, str) or not _MODE.fullmatch(mode):
@@ -95,9 +97,19 @@ def normalize_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
             # Preserve the target as data; never resolve or follow it.
             item["symlink_target"] = target
 
-        for field in ("device_id", "owner", "generated"):
-            if field in entry:
-                item[field] = entry[field]
+        if "device_id" in entry:
+            value = entry["device_id"]
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                raise ManifestError(f"entry {index} has an invalid device_id")
+            item["device_id"] = value
+        if "owner" in entry:
+            if not isinstance(entry["owner"], str):
+                raise ManifestError(f"entry {index} owner must be a string")
+            item["owner"] = entry["owner"]
+        if "generated" in entry:
+            if not isinstance(entry["generated"], bool):
+                raise ManifestError(f"entry {index} generated must be a boolean")
+            item["generated"] = entry["generated"]
         normalized_entries.append(item)
 
     result = {
