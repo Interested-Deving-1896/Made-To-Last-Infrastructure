@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Made-To-Last-Infrastructure",
+  "components": [
+    {
+      "id": "agnostic-infrastructure-core-engine",
+      "name": "Agnostic Infrastructure Core Engine",
+      "role": "agnostic-core",
+      "canonical_repository": "https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine",
+      "default_branch": "main",
+      "integration_mode": "contract-first",
+      "status": "foundation-reference",
+      "implementation_verified": false,
+      "license": "not-yet-verified",
+      "notes": "Intended platform-neutral foundation. Current public README is a placeholder; define and validate its concrete contracts before binding implementations."
+    },
+    {
+      "id": "btrfs-dwarfs-framework",
+      "name": "BTRFS-DwarFS Framework",
+      "role": "reference-implementation",
+      "canonical_repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "default_branch": "main",
+      "integration_mode": "adapter",
+      "status": "initial-implementation-reference",
+      "implementation_verified": false,
+      "license": "MIT",
+      "notes": "Existing Linux filesystem framework with kernel, userspace, integrations, packaging, schemas, and tests. This registry entry does not assert that MTLI adapters or end-to-end interoperability have passed."
+    }
+  ]
+}
