@@ -17,14 +17,21 @@ jobs:
     name: Validate metadata and offline tests
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request head
-        uses: actions/checkout@v4
-        with:
-          # Check out the PR source repository and branch. Passing a raw SHA
-          # as "ref" makes checkout treat it as a branch name during fetch.
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
-          persist-credentials: false
+      - name: Download pull request source archive
+        env:
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mtli-source.tar.gz"
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$PR_HEAD_REPO/tarball/$PR_HEAD_SHA" \
+            --output "$archive"
+          tar --extract --gzip --file "$archive" \
+            --directory "$GITHUB_WORKSPACE" \
+            --strip-components=1 \
+            --no-same-owner --no-same-permissions
 
       - name: Set up Python
         uses: actions/setup-python@v5
