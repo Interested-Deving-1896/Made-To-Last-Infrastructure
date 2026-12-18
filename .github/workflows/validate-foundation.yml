@@ -17,9 +17,12 @@ jobs:
     name: Validate metadata and offline tests
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request
+      - name: Check out pull request head
         uses: actions/checkout@v4
         with:
+          # The synthetic refs/pull/<n>/merge object can be unavailable in
+          # this repository. Validate the exact proposed head commit instead.
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
       - name: Set up Python
