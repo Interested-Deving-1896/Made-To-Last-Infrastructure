@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out pull request
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,5 +44,7 @@ jobs:
           print("Component registry conforms to its Draft 2020-12 schema.")
           PY
 
-      - name: Run offline registry tests
+      - name: Run offline tests
+        env:
+          PYTHONPATH: src
         run: python -m unittest discover -s tests -v
