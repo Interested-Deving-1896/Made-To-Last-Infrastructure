@@ -18,7 +18,7 @@ class ProfileValidationError(ValueError):
 _PROFILE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{2,95}$")
 _MODE = re.compile(r"^[0-7]{3,4}$")
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
-_PATH_SEGMENT_BAD = re.compile(r"(^|/)\\.{1,2}(/|$)")
+_PATH_SEGMENT_BAD = re.compile(r"(^|/)[.]{1,2}(/|$)")
 
 
 def _object(value: Any, name: str) -> dict[str, Any]:
