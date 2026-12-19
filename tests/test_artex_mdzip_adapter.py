@@ -1,0 +1,101 @@
+"""Synthetic offline tests for the ARTEX md-zip adapter."""
+import hashlib
+import json
+import pathlib
+import tempfile
+import unittest
+import warnings
+import zipfile
+
+from mtli.adapters.artex.mdzip import ArtexExportError, verify_mdzip
+
+
+def _archive(path, include_binding=True, finding_dir="7", binding_dir="11", tamper=False):
+    request = b"GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
+    response = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
+    req_head = "GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
+    resp_head = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
+    snapshot_id = "a" * 64
+    manifest = {
+        "id": binding_dir,
+        "finding_id": finding_dir,
+        "snapshot_id": snapshot_id,
+        "role": "proof",
+        "note": "synthetic fixture",
+        "position": 0,
+        "created_at": "2026-01-01T00:00:00Z",
+        "snapshot": {
+            "id": snapshot_id,
+            "source_traffic_id": "synthetic-traffic",
+            "captured_at": 1767225600,
+            "url": "https://example.invalid/health",
+            "method": "GET",
+            "status": 200,
+            "content_type": "text/plain",
+            "req_head": req_head,
+            "resp_head": resp_head,
+            "req_hash": hashlib.sha256(request).hexdigest(),
+            "resp_hash": hashlib.sha256(response).hexdigest(),
+            "req_len": len(request),
+            "resp_len": len(response),
+            "created_at": "2026-01-01T00:00:00Z",
+        },
+    }
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("finding-7.md", "# Synthetic finding\n")
+        if include_binding:
+            prefix = f"evidence/{finding_dir}/{binding_dir}/"
+            archive.writestr(prefix + "manifest.json", json.dumps(manifest))
+            archive.writestr(prefix + "request.bin", b"tampered" if tamper else request)
+            archive.writestr(prefix + "response.bin", response)
+            archive.writestr(prefix + "request.http", req_head.rstrip("\r\n").encode() + b"\n\n" + request)
+            archive.writestr(prefix + "response.http", resp_head.rstrip("\r\n").encode() + b"\n\n" + response)
+
+
+class ArtexMdzipAdapterTests(unittest.TestCase):
+    def test_verifies_synthetic_binding_and_external_pin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "export.zip"
+            _archive(path)
+            result = verify_mdzip(path)
+            self.assertEqual(result["outcome"], "pass")
+            self.assertEqual(result["bindings_checked"], 1)
+            pinned = verify_mdzip(path, expected_sha256=result["archive_sha256"])
+            self.assertEqual(pinned["pin"], "matched")
+
+    def test_rejects_body_digest_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "export.zip"
+            _archive(path, tamper=True)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path)
+
+    def test_rejects_directory_manifest_id_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "export.zip"
+            _archive(path, binding_dir="12")
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path)
+
+    def test_report_only_archive_is_distinct_from_verified_bindings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "report-only.zip"
+            _archive(path, include_binding=False)
+            result = verify_mdzip(path)
+            self.assertEqual(result["outcome"], "no-bound-traffic")
+            self.assertEqual(result["bindings_checked"], 0)
+
+    def test_rejects_duplicate_archive_members(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "duplicate.zip"
+            _archive(path, include_binding=False)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                with zipfile.ZipFile(path, "a") as archive:
+                    archive.writestr("finding-7.md", "duplicate")
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path)
+
+
+if __name__ == "__main__":
+    unittest.main()
