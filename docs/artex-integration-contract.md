@@ -23,24 +23,17 @@ ARTEX belongs in the **security assurance and evidence** layer, adjacent to (but
 
 ARTEX findings may inform an MTLI risk register or assurance report. They must not automatically authorize remediation, change BDFS profiles, mutate infrastructure, or be treated as proof that an entire component is secure.
 
-## Proposed integration boundary
+## Export contract and offline verifier
 
-The first adapter target is ARTEX's documented findings Markdown-ZIP (`md-zip`) export, using the source-level format assessment in [ARTEX md-zip Format Assessment](artex-mdzip-format-assessment.md).
+The first adapter target is ARTEX's documented findings Markdown-ZIP (`md-zip`) export, assessed in [ARTEX md-zip Format Assessment](artex-mdzip-format-assessment.md).
 
 The inspected revision documents an evidence layout with one Markdown report per finding and, for each bound traffic record, `evidence/<finding_id>/<binding_id>/manifest.json`, `request.http`, `response.http`, `request.bin`, and `response.bin`. The manifest contains a binding record and nested traffic snapshot metadata. The exact fields and integrity rules are recorded in the format assessment and pinned to ARTEX commit `2da648a86574281a769bf7016abb595cc202842f`.
 
 This is a source-revision-specific contract, not a stable versioned public schema. ARTEX's own offline verifier is available at that revision; its behavior is a useful interoperability reference, not an MTLI dependency or a substitute for independent tests. The findings JSON export is serialized from server DTOs and no separately published versioned JSON schema was found. MTLI must not infer a durable JSON contract from UI types alone.
 
-Any MTLI adapter must be **offline and import-only**:
+An independently authored MTLI verifier is implemented at `src/mtli/adapters/artex/mdzip.py`. It is read-only and standard-library-only. It bounds archive/member/manifest/expanded sizes and JSON nesting; rejects unsafe paths, duplicate members/keys, unsupported evidence paths, incomplete bindings, and malformed manifests; checks directory IDs and nested snapshot ID agreement; verifies raw request/response lengths and SHA-256 values; verifies rendered `.http` attachments; and optionally compares the whole-archive SHA-256 against a value supplied separately by the operator.
 
-1. Accept an explicitly selected local ARTEX export as untrusted input; never fetch it from ARTEX or a target.
-2. Preserve source repository, exact ARTEX commit, archive SHA-256, finding/binding/snapshot identifiers, export timestamp where available, asset references, severity, evidence references, verification state, and redaction metadata where available.
-3. Validate the documented archive layout, required fields, types, identifiers, duplicate entries/keys, and resource limits; reject malformed or unsupported formats.
-4. Verify request/response body lengths and SHA-256 values and the corresponding rendered `.http` attachments.
-5. Normalize into an MTLI-owned evidence envelope without copying ARTEX implementation code or silently changing evidence meaning.
-6. Preserve provenance and evidence digests; distinguish internal archive consistency from an independently pinned sender digest. Do not claim a valid archive proves completeness, authenticity of the original capture, or correctness of a finding.
-7. Keep secrets, tokens, raw credentials, and unnecessary personal/customer data out of imported records. Require redaction before fixtures or reports are committed.
-8. Make no network requests, target probes, scans, shell calls, container launches, or infrastructure changes.
+The verifier does not extract members, execute archive content, contact ARTEX or any target, or trigger infrastructure operations. It explicitly does not recompute ARTEX's Go-serialized snapshot identity and does not yet normalize finding data into a durable MTLI evidence envelope. A self-consistent archive is not proof of finding completeness, capture authenticity, or finding correctness. A missing external digest is reported as absent, not as a successful sender-authenticity check.
 
 ## Security and authorization requirements
 
@@ -63,20 +56,22 @@ These are MTLI integration requirements, not claims that ARTEX currently enforce
 
 ## License and provenance
 
-Both ARTEX repositories declare AGPL-3.0. This MTLI integration change is documentation and repository metadata only; it does not copy ARTEX source, binaries, schemas, or assets. The future parser should be independently authored from the documented format. Before vendoring, linking, distributing, or combining ARTEX code with MTLI components, perform a documented license-compatibility review, preserve required notices, and decide whether the resulting distribution and network-service obligations are acceptable.
+Both ARTEX repositories declare AGPL-3.0. This MTLI integration change is documentation, metadata, and independently authored validation code; it does not copy ARTEX source, binaries, or assets. Before vendoring, linking, distributing, or combining ARTEX code with MTLI components, perform a documented license-compatibility review, preserve required notices, and decide whether the resulting distribution and network-service obligations are acceptable.
 
 ## Implementation phases
 
 1. **Reference registration:** record both repositories, their relationship, the observed identical snapshot, AGPL-3.0, and the optional security-assurance role.
-2. **Contract discovery (source-level complete for md-zip at the pinned revision):** document the export layout, manifest fields, integrity checks, provenance, and limits. No stable public schema version is claimed.
-3. **Offline evidence adapter (next):** implement an MTLI-owned parser/validator with sanitized synthetic fixtures, negative tests, size bounds, digest verification, and provenance preservation.
-4. **Compatibility and security review:** independently review license implications, target-scope handling, sandbox/egress assumptions, and evidence integrity.
-5. **Optional runtime integration:** only after stable contracts and reviews; disabled by default, separately authorized per assessment, and never coupled to infrastructure apply/deploy paths.
+2. **Contract discovery:** source-level discovery is complete for `md-zip` at the pinned revision; no stable public schema version is claimed.
+3. **Offline integrity verifier (implemented):** independently authored MTLI verifier with bounded ZIP handling, manifest/path checks, body digest/length checks, rendered-header checks, optional archive digest pinning, and synthetic tests.
+4. **Full evidence import and interoperability:** add the normalized MTLI evidence envelope, redaction policy, comparison against ARTEX's verifier on synthetic fixtures, and additional hostile-input tests.
+5. **Compatibility and security review:** independently review license implications, target-scope handling, sandbox/egress assumptions, and evidence integrity.
+6. **Optional runtime integration:** only after stable contracts and reviews; disabled by default, separately authorized per assessment, and never coupled to infrastructure apply/deploy paths.
 
 ## Current limitations
 
 - No ARTEX runtime has been installed, configured, or executed by this MTLI change.
 - No targets have been scanned or contacted.
 - The md-zip format is documented at one pinned source revision but has no stable public schema version; compatibility must be explicitly pinned and re-assessed.
-- No MTLI evidence importer or end-to-end ARTEX interoperability is implemented or claimed.
+- MTLI has an offline evidence-integrity verifier, but not a full evidence importer or end-to-end ARTEX interoperability.
+- Snapshot identity is not recomputed by the MTLI verifier; the nested snapshot ID is only compared with `snapshot_id`.
 - No ARTEX source code is vendored.
