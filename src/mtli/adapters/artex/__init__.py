@@ -1,0 +1,1 @@
+"""ARTEX offline evidence adapters."""
