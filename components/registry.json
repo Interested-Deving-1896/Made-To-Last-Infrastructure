@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Made-To-Last-Infrastructure",
+  "components": [
+    {
+      "id": "agnostic-infrastructure-core-engine",
+      "name": "Agnostic Infrastructure Core Engine",
+      "role": "agnostic-core",
+      "canonical_repository": "https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine",
+      "default_branch": "main",
+      "integration_mode": "contract-first",
+      "status": "foundation-reference",
+      "implementation_verified": false,
+      "license": "not-yet-verified",
+      "notes": "Intended platform-neutral foundation. Current public repository contains only a placeholder README; define and validate its concrete contracts before binding implementations."
+    },
+    {
+      "id": "btrfs-dwarfs-framework",
+      "name": "BTRFS-DwarFS Framework",
+      "role": "reference-implementation",
+      "canonical_repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "default_branch": "main",
+      "integration_mode": "adapter",
+      "status": "read-only-adapter-prototype",
+      "implementation_verified": false,
+      "license": "conflicting-metadata-review-required",
+      "notes": "MTLI has an independently authored offline adapter for the documented BDFS directory-tree manifest v1.0 contract. This does not verify full BDFS implementation or end-to-end interoperability. The root MIT LICENSE conflicts with the REUSE blanket GPL-3.0-only declaration; no source or schema is vendored."
+    }
+  ]
+}

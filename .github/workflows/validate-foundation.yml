@@ -1,0 +1,61 @@
+name: Validate MTLI Foundation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mtli-foundation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate metadata and offline tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download pull request source archive
+        env:
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mtli-source.tar.gz"
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$PR_HEAD_REPO/tarball/$PR_HEAD_SHA" \
+            --output "$archive"
+          tar --extract --gzip --file "$archive" \
+            --directory "$GITHUB_WORKSPACE" \
+            --strip-components=1 \
+            --no-same-owner --no-same-permissions
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install schema validator
+        run: python -m pip install --disable-pip-version-check "jsonschema>=4.21,<5"
+
+      - name: Validate component registry against JSON Schema
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          schema = json.loads(Path("schemas/component.schema.json").read_text(encoding="utf-8"))
+          registry = json.loads(Path("components/registry.json").read_text(encoding="utf-8"))
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(registry)
+          print("Component registry conforms to its Draft 2020-12 schema.")
+          PY
+
+      - name: Run offline tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
