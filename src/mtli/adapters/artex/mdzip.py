@@ -11,7 +11,6 @@ import re
 import stat
 import zipfile
 from collections import defaultdict
-from pathlib import PurePosixPath
 
 
 class ArtexExportError(ValueError):
@@ -22,6 +21,7 @@ DEFAULT_LIMITS = {
     "max_archive_bytes": 1 << 30,
     "max_entries": 20_000,
     "max_manifest_bytes": 4 << 20,
+    "max_member_bytes": 64 << 20,
     "max_expanded_bytes": 4 << 30,
 }
 _EVIDENCE_FILES = {
@@ -159,6 +159,7 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                 if not _regular_file(info):
                     raise ArtexExportError(f"non-regular ZIP member: {info.filename!r}")
                 if "evidence" not in parts:
+                    _read_limited(archive, info, bounds["max_member_bytes"])
                     continue
                 if len(parts) != 4 or parts[0] != "evidence":
                     raise ArtexExportError(f"unsupported evidence path: {info.filename!r}")
@@ -176,9 +177,9 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                     raise ArtexExportError(
                         f"finding {finding_id} binding {binding_id} is missing: {', '.join(sorted(missing))}"
                     )
-                manifest_info = members["manifest.json"]
                 raw_manifest = _read_limited(
-                    archive, manifest_info, bounds["max_manifest_bytes"]
+                    archive, members["manifest.json"],
+                    min(bounds["max_manifest_bytes"], bounds["max_member_bytes"]),
                 )
                 manifest = _parse_manifest(raw_manifest)
                 if manifest["id"] != binding_id:
@@ -190,7 +191,7 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                     raise ArtexExportError("snapshot_id does not match nested snapshot id")
 
                 for side in ("request", "response"):
-                    body = _read_limited(archive, members[side + ".bin"], bounds["max_expanded_bytes"])
+                    body = _read_limited(archive, members[side + ".bin"], bounds["max_member_bytes"])
                     head_key = "req_head" if side == "request" else "resp_head"
                     hash_key = "req_hash" if side == "request" else "resp_hash"
                     length_key = "req_len" if side == "request" else "resp_len"
@@ -201,7 +202,7 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                         raise ArtexExportError(f"{side}.bin SHA-256 does not match manifest")
                     head = snapshot.get(head_key, "").rstrip("\r\n").encode("utf-8")
                     rendered = _read_limited(
-                        archive, members[side + ".http"], bounds["max_expanded_bytes"]
+                        archive, members[side + ".http"], bounds["max_member_bytes"]
                     )
                     if rendered != head + b"\n\n" + body:
                         raise ArtexExportError(f"{side}.http does not match manifest headers and body")
@@ -224,7 +225,7 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
             "notes": [
                 "A self-consistent archive does not prove finding completeness or capture authenticity.",
                 "Without a trusted external digest, sender-byte authenticity is not established.",
-                "Unknown additive snapshot fields are preserved but snapshot identity is not recomputed.",
+                "Snapshot identity is not recomputed; the nested ID is compared with snapshot_id only.",
             ],
         }
     except (OSError, zipfile.BadZipFile) as exc:
