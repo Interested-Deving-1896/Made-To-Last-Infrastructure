@@ -18,7 +18,7 @@ class ProfileValidationError(ValueError):
 _PROFILE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{2,95}$")
 _MODE = re.compile(r"^[0-7]{3,4}$")
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
-_PATH_SEGMENT_BAD = re.compile(r"(^|/)\.{1,2}(/|$)")
+_PATH_SEGMENT_BAD = re.compile(r"(^|/)\\.{1,2}(/|$)")
 
 
 def _object(value: Any, name: str) -> dict[str, Any]:
@@ -42,7 +42,9 @@ def _text(value: Any, name: str) -> None:
 
 
 def _enum(value: Any, choices: set[str], name: str) -> None:
-    if value not in choices:
+    # JSON Schema enum validation rejects arrays/objects cleanly. Guard the
+    # membership test so unhashable Python values produce our stable error.
+    if not isinstance(value, str) or value not in choices:
         raise ProfileValidationError(f"{name} must be one of {sorted(choices)}")
 
 
