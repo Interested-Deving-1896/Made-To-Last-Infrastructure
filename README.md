@@ -10,7 +10,7 @@ MTLI coordinates reusable infrastructure capabilities while preserving the indep
 |---|---|---|
 | Agnostic core | [Agnostic-Infrastructure-Core-Engine (AICE)](https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine) | Intended home for platform-neutral concepts, contracts, and orchestration boundaries. Its implementation scope is to be specified and validated before adoption. |
 | First implementation | [btrfs-dwarfs-framework (BDFS)](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework) | Filesystem and Linux infrastructure implementation, including BTRFS/DwarFS capabilities and its existing kernel, userspace, integration, packaging, schema, and test areas. |
-| Security assurance | [ARTEX](https://github.com/Interested-Deving-1896/ARTEX) | Optional, separately operated security-assessment and evidence source. MTLI has a pinned source-level assessment of ARTEX's `md-zip` evidence export; no importer, target execution, or infrastructure mutation is enabled. |
+| Security assurance | [ARTEX](https://github.com/Interested-Deving-1896/ARTEX) | Optional, separately operated security-assessment and evidence source. MTLI includes an offline, read-only verifier for ARTEX's pinned `md-zip` evidence format; no target execution or infrastructure mutation is enabled. |
 | Assembly and governance | [fork-sync-all (FSA)](https://github.com/Interested-Deving-1896/fork-sync-all) | Repository lifecycle and contribution automation, subject to its authorization gates. |
 
 AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integrates them through documented contracts, source references, and versioned component metadata—not by copying their full histories or silently vendoring their code.
@@ -21,7 +21,8 @@ AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integra
 - `components/` — machine-readable component inventory and source mappings.
 - `docs/` — integration, lifecycle, and contribution contracts.
 - `schemas/` — schemas for component metadata and future interfaces.
-- `tests/` — lightweight validation of repository-owned metadata.
+- `src/mtli/adapters/` — independently authored offline component adapters.
+- `tests/` — lightweight validation of repository-owned metadata and adapters.
 - `governance/` — change control, provenance, and safety boundaries.
 
 ## Design principles
@@ -35,7 +36,7 @@ AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integra
 
 ## Current status
 
-This is the initial foundation scaffold with a BDFS offline adapter prototype and an ARTEX source-level `md-zip` format assessment pinned to one inspected commit. ARTEX evidence import is not yet implemented. The repository does not claim that AICE interfaces, full BDFS interoperability, ARTEX evidence import, or end-to-end deployment workflows are implemented or validated.
+This is the initial foundation scaffold with BDFS offline adapter prototypes and an ARTEX `md-zip` offline evidence-integrity verifier pinned to one inspected ARTEX commit. The ARTEX verifier does not yet normalize findings into a durable MTLI evidence envelope, recompute ARTEX snapshot identity, or establish evidence completeness/authenticity. The repository does not claim that AICE interfaces, full BDFS interoperability, full ARTEX evidence import, or end-to-end deployment workflows are implemented or validated.
 
 See [Architecture](architecture/README.md), [Component Registry](components/registry.json), [Integration Contract](docs/integration-contract.md), [ARTEX Integration Contract](docs/artex-integration-contract.md), [ARTEX md-zip Format Assessment](docs/artex-mdzip-format-assessment.md), [Source Inventory](docs/source-inventory.md), and [Governance](governance/README.md).
 
