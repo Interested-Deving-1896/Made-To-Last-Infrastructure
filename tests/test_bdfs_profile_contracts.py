@@ -34,6 +34,14 @@ class BDFSProfileContractTests(unittest.TestCase):
         with self.assertRaises(ProfileValidationError):
             normalize_filesystem_hierarchy_profile(base)
 
+    def test_filesystem_hierarchy_rejects_non_string_enum_without_type_error(self):
+        profile = {"schema_version": "1.0", "profile_id": "rootfs.profile",
+                   "target": {"distribution": ["ubuntu"], "release": "24.04", "architecture": "amd64",
+                              "deployment": "server", "init_system": "systemd", "usr_merge": True},
+                   "path_policies": [{"path": "/etc", "owner": "administrator", "state": "mutable"}]}
+        with self.assertRaises(ProfileValidationError):
+            normalize_filesystem_hierarchy_profile(profile)
+
     def test_distribution_profile_accepts_declared_fields(self):
         profile = {"schema_version": "1.0", "profile_id": "ubuntu.24.04.amd64",
                    "distribution": "ubuntu", "release": "24.04", "architecture": "amd64",
@@ -47,6 +55,14 @@ class BDFSProfileContractTests(unittest.TestCase):
                    "deployment": "desktop", "package_manager": "apt-dpkg",
                    "init_system": "systemd", "usr_merge": True, "rootfs_profile": "ubuntu.rootfs",
                    "execute_now": True}
+        with self.assertRaises(ProfileValidationError):
+            normalize_linux_distribution_profile(profile)
+
+    def test_distribution_profile_rejects_unhashable_enum(self):
+        profile = {"schema_version": "1.0", "profile_id": "ubuntu.24.04.amd64",
+                   "distribution": {"value": "ubuntu"}, "release": "24.04", "architecture": "amd64",
+                   "deployment": "desktop", "package_manager": "apt-dpkg",
+                   "init_system": "systemd", "usr_merge": True, "rootfs_profile": "ubuntu.rootfs"}
         with self.assertRaises(ProfileValidationError):
             normalize_linux_distribution_profile(profile)
 
