@@ -10,9 +10,10 @@ MTLI coordinates reusable infrastructure capabilities while preserving the indep
 |---|---|---|
 | Agnostic core | [Agnostic-Infrastructure-Core-Engine (AICE)](https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine) | Intended home for platform-neutral concepts, contracts, and orchestration boundaries. Its implementation scope is to be specified and validated before adoption. |
 | First implementation | [btrfs-dwarfs-framework (BDFS)](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework) | Filesystem and Linux infrastructure implementation, including BTRFS/DwarFS capabilities and its existing kernel, userspace, integration, packaging, schema, and test areas. |
+| Security assurance | [ARTEX](https://github.com/Interested-Deving-1896/ARTEX) | Optional, separately operated security-assessment and evidence source. Initial MTLI integration is documentation-only and import-only by design; no target execution or infrastructure mutation is enabled. |
 | Assembly and governance | [fork-sync-all (FSA)](https://github.com/Interested-Deving-1896/fork-sync-all) | Repository lifecycle and contribution automation, subject to its authorization gates. |
 
-AICE and BDFS remain independently maintained repositories. MTLI initially integrates them through documented contracts, source references, and versioned component metadata—not by copying their full histories or silently vendoring their code.
+AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integrates them through documented contracts, source references, and versioned component metadata—not by copying their full histories or silently vendoring their code.
 
 ## Repository map
 
@@ -34,9 +35,9 @@ AICE and BDFS remain independently maintained repositories. MTLI initially integ
 
 ## Current status
 
-This is the initial foundation scaffold. The component registry records the two source projects and their intended roles; it does not claim that AICE interfaces, BDFS integration adapters, or end-to-end deployment workflows are already implemented or validated.
+This is the initial foundation scaffold with a BDFS offline adapter prototype and an ARTEX reference-only integration contract. It does not claim that AICE interfaces, full BDFS interoperability, ARTEX evidence import, or end-to-end deployment workflows are implemented or validated.
 
-See [Architecture](architecture/README.md), [Component Registry](components/registry.json), [Integration Contract](docs/integration-contract.md), [Source Inventory](docs/source-inventory.md), and [Governance](governance/README.md).
+See [Architecture](architecture/README.md), [Component Registry](components/registry.json), [Integration Contract](docs/integration-contract.md), [ARTEX Integration Contract](docs/artex-integration-contract.md), [Source Inventory](docs/source-inventory.md), and [Governance](governance/README.md).
 
 ## Contributing
 
