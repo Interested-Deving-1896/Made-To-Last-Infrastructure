@@ -12,13 +12,16 @@ from mtli.adapters.artex.mdzip import ArtexExportError, verify_mdzip
 
 def _archive(
     path, include_binding=True, finding_dir="7", binding_dir="11",
-    manifest_binding_id=None, tamper=False,
+    manifest_binding_id=None, tamper=False, nested_depth=0,
 ):
     request = b"GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
     response = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
     req_head = "GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
     resp_head = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
     snapshot_id = "a" * 64
+    nested = None
+    for _ in range(nested_depth):
+        nested = [nested]
     manifest = {
         "id": manifest_binding_id or binding_dir,
         "finding_id": finding_dir,
@@ -27,6 +30,7 @@ def _archive(
         "note": "synthetic fixture",
         "position": 0,
         "created_at": "2026-01-01T00:00:00Z",
+        "nested_fixture": nested,
         "snapshot": {
             "id": snapshot_id,
             "source_traffic_id": "synthetic-traffic",
@@ -98,6 +102,22 @@ class ArtexMdzipAdapterTests(unittest.TestCase):
                     archive.writestr("finding-7.md", "duplicate")
             with self.assertRaises(ArtexExportError):
                 verify_mdzip(path)
+
+    def test_rejects_parent_traversal_member(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "traversal.zip"
+            _archive(path, include_binding=False)
+            with zipfile.ZipFile(path, "a") as archive:
+                archive.writestr("../outside.txt", "not extracted")
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path)
+
+    def test_rejects_excessive_manifest_json_depth(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "deep.zip"
+            _archive(path, nested_depth=12)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path, limits={"max_json_depth": 8})
 
 
 if __name__ == "__main__":
