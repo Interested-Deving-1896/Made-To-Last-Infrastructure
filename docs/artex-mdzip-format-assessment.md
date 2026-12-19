@@ -9,7 +9,7 @@ This document records a source-level assessment of the ARTEX findings Markdown-Z
 - Inspected commit: `2da648a86574281a769bf7016abb595cc202842f`
 - License declared by both repositories: AGPL-3.0
 - Assessment date: 2026-12-19
-- Status: documented format discovered; no MTLI importer implemented or claimed.
+- Status: an independently authored MTLI offline evidence-integrity verifier is implemented; full evidence import and semantic normalization are not implemented.
 
 The maintained fork and upstream `main` refs were previously compared identical at this SHA. Re-check the fork/upstream comparison before adopting a later revision.
 
@@ -55,32 +55,34 @@ ARTEX explicitly distinguishes internal consistency from sender authenticity. Wi
 
 The `.http` attachments are ARTEX's exported rendering of the exchange, not a byte-exact wire capture.
 
-## MTLI adapter decision
+## MTLI adapter implementation
 
-The first concrete interoperability target should be a **read-only, offline `md-zip` verifier/importer**, not the live ARTEX API and not an autonomous assessment runner.
+MTLI now has an independently authored, standard-library-only verifier at `src/mtli/adapters/artex/mdzip.py`. It:
 
-A future adapter must:
+- accepts a local archive path and an optional independently supplied SHA-256 pin;
+- reads the archive in place and never extracts members;
+- bounds archive bytes (1 GiB), entries (20,000), total expanded bytes (4 GiB), individual members (64 MiB), manifests (4 MiB), and JSON nesting (256 levels) by default; callers may lower or deliberately raise these limits;
+- rejects unsafe paths, duplicate ZIP member names, non-regular entries, unsupported evidence layouts, unknown evidence files, incomplete binding directories, duplicate JSON keys, malformed manifests, and excessive JSON nesting;
+- checks manifest IDs against their directory names and checks `snapshot_id` against the nested snapshot ID;
+- verifies request/response body lengths and SHA-256 values and compares each rendered `.http` member with the recorded header block plus body;
+- distinguishes a report-only archive (`no-bound-traffic`) from one with internally consistent evidence bindings;
+- reports whether a supplied external digest matched, mismatched, or was absent.
 
-- accept a local archive supplied by an operator; never fetch it from ARTEX or any target;
-- impose explicit archive, entry-count, manifest-size, expanded-size, and JSON-depth limits before reading untrusted content;
-- reject absolute paths, traversal, duplicate members, unsupported layouts, non-regular entries, duplicate JSON keys, and incomplete binding directories;
-- verify request/response body lengths and SHA-256 values and verify each rendered `.http` representation;
-- preserve the source commit, archive SHA-256, finding and binding IDs, snapshot metadata, evidence role/order, and verifier outcome;
-- report separately whether a trusted external archive digest was supplied and matched;
-- distinguish a report-only archive with no bound traffic from an archive with verified bindings;
-- treat every finding, severity, asset reference, and scope value as untrusted evidence, never as authorization or a remediation instruction;
-- redact secrets and personal/customer data before any fixture or committed output is created;
-- never extract archive paths to the filesystem, execute embedded content, contact a target, launch a container, or mutate infrastructure.
+The verifier intentionally reports `snapshot_identity: not_recomputed`. ARTEX's snapshot identity is a Go JSON serialization hash whose compatibility depends on exact field ordering, omission, and normalization behavior. MTLI does not claim to reproduce it. Unknown additive snapshot fields are tolerated but do not become independently verified identity fields.
 
-The ARTEX verifier's manifest accepts additive unknown binding fields but cannot recompute snapshot identity when snapshot metadata contains unknown fields. MTLI should preserve that distinction rather than silently claiming full verification.
+The verifier is an integrity checker, not yet a full importer. It does not normalize finding records into a durable MTLI evidence envelope, decide whether a finding is true, prove completeness/authenticity of the original capture, interpret scope as authorization, or trigger remediation. It never contacts ARTEX or a target, executes archive content, launches containers, or mutates infrastructure.
 
-## Remaining gates
+## Validation and remaining gates
 
-- Pin and re-assess the maintained fork revision when implementation begins; the current assessment is pinned to the SHA above.
-- Create sanitized synthetic fixtures that contain no real targets, credentials, cookies, authorization headers, or customer data.
-- Implement independent MTLI tests for hostile ZIP inputs, duplicate members/keys, resource limits, manifest/path mismatches, body digest/length mismatches, and rendered-header mismatches.
-- Compare MTLI results against ARTEX's verifier on synthetic fixtures, without executing ARTEX or contacting targets.
-- Complete AGPL-3.0 compatibility review before copying or linking any ARTEX implementation code. This assessment and a future independently authored parser do not copy ARTEX code.
+Synthetic offline tests cover a valid evidence binding and external digest pin, body digest mismatch, manifest/path ID mismatch, report-only archives, duplicate ZIP members, parent-traversal paths, and excessive JSON nesting. The hosted validation workflow also runs the existing BDFS and registry tests.
+
+Remaining work:
+
+- Compare MTLI results against ARTEX's verifier on sanitized synthetic fixtures, without executing ARTEX or contacting targets.
+- Add sanitized fixture coverage for duplicate JSON keys, missing binding members, rendered-header mismatch, corrupt ZIP CRCs, and resource-limit boundaries.
+- Add a durable MTLI evidence envelope and explicit redaction policy before calling this an importer.
+- Re-assess the maintained fork revision before supporting later export changes; the current implementation is intentionally tied to the inspected source format.
+- Complete AGPL-3.0 compatibility review before copying or linking any ARTEX implementation code. This verifier is independently authored and does not copy ARTEX code.
 - Obtain independent review before declaring the adapter interoperable or enabling any optional runtime connection.
 
 No ARTEX runtime was installed or executed for this assessment. No targets were scanned or contacted. No ARTEX source code was copied into MTLI.
