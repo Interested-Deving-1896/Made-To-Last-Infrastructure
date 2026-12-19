@@ -10,14 +10,17 @@ import zipfile
 from mtli.adapters.artex.mdzip import ArtexExportError, verify_mdzip
 
 
-def _archive(path, include_binding=True, finding_dir="7", binding_dir="11", tamper=False):
+def _archive(
+    path, include_binding=True, finding_dir="7", binding_dir="11",
+    manifest_binding_id=None, tamper=False,
+):
     request = b"GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
     response = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
     req_head = "GET /health HTTP/1.1\r\nHost: example.invalid\r\n"
     resp_head = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n"
     snapshot_id = "a" * 64
     manifest = {
-        "id": binding_dir,
+        "id": manifest_binding_id or binding_dir,
         "finding_id": finding_dir,
         "snapshot_id": snapshot_id,
         "role": "proof",
@@ -73,7 +76,7 @@ class ArtexMdzipAdapterTests(unittest.TestCase):
     def test_rejects_directory_manifest_id_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "export.zip"
-            _archive(path, binding_dir="12")
+            _archive(path, binding_dir="12", manifest_binding_id="11")
             with self.assertRaises(ArtexExportError):
                 verify_mdzip(path)
 
