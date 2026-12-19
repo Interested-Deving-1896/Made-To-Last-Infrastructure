@@ -23,6 +23,7 @@ DEFAULT_LIMITS = {
     "max_manifest_bytes": 4 << 20,
     "max_member_bytes": 64 << 20,
     "max_expanded_bytes": 4 << 30,
+    "max_json_depth": 256,
 }
 _EVIDENCE_FILES = {
     "manifest.json", "request.http", "request.bin",
@@ -39,6 +40,31 @@ def _unique_object(pairs):
             raise ArtexExportError(f"duplicate JSON key: {key!r}")
         result[key] = value
     return result
+
+
+def _check_json_depth(raw, limit):
+    depth = 0
+    maximum = 0
+    in_string = False
+    escaped = False
+    for byte in raw:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif byte == 0x5C:
+                escaped = True
+            elif byte == 0x22:
+                in_string = False
+            continue
+        if byte == 0x22:
+            in_string = True
+        elif byte in (0x7B, 0x5B):
+            depth += 1
+            maximum = max(maximum, depth)
+            if maximum > limit:
+                raise ArtexExportError(f"manifest exceeds JSON nesting limit {limit}")
+        elif byte in (0x7D, 0x5D):
+            depth -= 1
 
 
 def _safe_name(name):
@@ -69,10 +95,11 @@ def _read_limited(archive, info, limit):
         raise ArtexExportError(f"cannot read {info.filename}: {exc}") from exc
 
 
-def _parse_manifest(raw):
+def _parse_manifest(raw, max_json_depth):
+    _check_json_depth(raw, max_json_depth)
     try:
         manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ArtexExportError(f"manifest is not valid UTF-8 JSON: {exc}") from exc
     if not isinstance(manifest, dict):
         raise ArtexExportError("manifest must be a JSON object")
@@ -129,6 +156,8 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                 digest.update(chunk)
         archive_sha = digest.hexdigest()
         if expected_sha256 is not None:
+            if not isinstance(expected_sha256, str):
+                raise ValueError("expected_sha256 must be a string")
             expected = expected_sha256.removeprefix("sha256:").strip().lower()
             if not _SHA256.fullmatch(expected):
                 raise ValueError("expected_sha256 must be 64 hexadecimal digits")
@@ -181,7 +210,7 @@ def verify_mdzip(path, expected_sha256=None, limits=None):
                     archive, members["manifest.json"],
                     min(bounds["max_manifest_bytes"], bounds["max_member_bytes"]),
                 )
-                manifest = _parse_manifest(raw_manifest)
+                manifest = _parse_manifest(raw_manifest, bounds["max_json_depth"])
                 if manifest["id"] != binding_id:
                     raise ArtexExportError("manifest id does not match binding directory")
                 if manifest["finding_id"] != finding_id:
