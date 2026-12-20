@@ -79,7 +79,7 @@ Synthetic offline tests cover a valid evidence binding and external digest pin, 
 Remaining work:
 
 - Compare MTLI results against ARTEX's verifier on sanitized synthetic fixtures, without executing ARTEX or contacting targets.
-- Added synthetic hostile-input coverage for duplicate manifest JSON keys, incomplete binding directories, rendered-header mismatch, and archive byte/entry-count limits. Corrupt ZIP CRC behavior and additional boundary cases remain follow-up coverage.
+- Added synthetic hostile-input coverage for duplicate manifest JSON keys, incomplete binding directories, rendered-header mismatch, and archive byte/entry-count limits. Corrupt ZIP member CRC rejection is now covered by a synthetic offline test; finer resource-limit boundary cases and broader adversarial coverage remain follow-up work.
 - Add a durable MTLI evidence envelope and explicit redaction policy before calling this an importer.
 - Re-assess the maintained fork revision before supporting later export changes; the current implementation is intentionally tied to the inspected source format.
 - Complete AGPL-3.0 compatibility review before copying or linking any ARTEX implementation code. This verifier is independently authored and does not copy ARTEX code.
