@@ -177,5 +177,19 @@ class ArtexMdzipAdapterTests(unittest.TestCase):
                 verify_mdzip(path, limits={"max_archive_bytes": 8})
 
 
+    def test_rejects_corrupt_zip_member_crc(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "corrupt-crc.zip"
+            with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("finding-7.md", b"# Synthetic CRC fixture\\n")
+            raw = bytearray(path.read_bytes())
+            filename_length, extra_length = struct.unpack_from("<HH", raw, 26)
+            data_offset = 30 + filename_length + extra_length
+            raw[data_offset] ^= 0x01
+            path.write_bytes(raw)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path)
+
+
 if __name__ == "__main__":
     unittest.main()
