@@ -120,5 +120,61 @@ class ArtexMdzipAdapterTests(unittest.TestCase):
                 verify_mdzip(path, limits={"max_json_depth": 8})
 
 
+    def test_rejects_duplicate_manifest_json_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "duplicate-key.zip"
+            _archive(path)
+            replacement = pathlib.Path(directory) / "replacement.zip"
+            with zipfile.ZipFile(path, "r") as source, zipfile.ZipFile(replacement, "w") as target:
+                for info in source.infolist():
+                    data = source.read(info.filename)
+                    if info.filename.endswith("manifest.json"):
+                        data = data.replace(b'"role": "proof"', b'"role": "proof", "role": "forged"')
+                    target.writestr(info.filename, data)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(replacement)
+
+    def test_rejects_incomplete_binding_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "missing-member.zip"
+            _archive(path)
+            replacement = pathlib.Path(directory) / "incomplete.zip"
+            with zipfile.ZipFile(path, "r") as source, zipfile.ZipFile(replacement, "w") as target:
+                for info in source.infolist():
+                    if info.filename.endswith("response.http"):
+                        continue
+                    target.writestr(info.filename, source.read(info.filename))
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(replacement)
+
+    def test_rejects_rendered_header_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "header-mismatch.zip"
+            _archive(path)
+            replacement = pathlib.Path(directory) / "mismatch.zip"
+            with zipfile.ZipFile(path, "r") as source, zipfile.ZipFile(replacement, "w") as target:
+                for info in source.infolist():
+                    data = source.read(info.filename)
+                    if info.filename.endswith("request.http"):
+                        data = data.replace(b"Host: example.invalid", b"Host: attacker.invalid")
+                    target.writestr(info.filename, data)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(replacement)
+
+    def test_enforces_entry_count_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "too-many-entries.zip"
+            _archive(path)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path, limits={"max_entries": 2})
+
+    def test_enforces_archive_byte_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "too-large.zip"
+            _archive(path, include_binding=False)
+            with self.assertRaises(ArtexExportError):
+                verify_mdzip(path, limits={"max_archive_bytes": 8})
+
+
 if __name__ == "__main__":
     unittest.main()
