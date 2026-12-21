@@ -63,7 +63,7 @@ Both ARTEX repositories declare AGPL-3.0. This MTLI integration change is docume
 1. **Reference registration:** record both repositories, their relationship, the observed identical snapshot, AGPL-3.0, and the optional security-assurance role.
 2. **Contract discovery:** source-level discovery is complete for `md-zip` at the pinned revision; no stable public schema version is claimed.
 3. **Offline integrity verifier (implemented):** independently authored MTLI verifier with bounded ZIP handling, manifest/path checks, body digest/length checks, rendered-header checks, optional archive digest pinning, and synthetic tests.
-4. **Full evidence import and interoperability:** add the normalized MTLI evidence envelope, redaction policy, comparison against ARTEX's verifier on synthetic fixtures, and additional hostile-input tests.
+4. **Metadata-only normalization (implemented as prototype):** emit a versioned envelope with report digests and selected evidence metadata while excluding raw bodies, headers, full URLs, and report contents. Validate the envelope schema and keep semantic import and cross-verifier interoperability as separate gates.
 5. **Compatibility and security review:** independently review license implications, target-scope handling, sandbox/egress assumptions, and evidence integrity.
 6. **Optional runtime integration:** only after stable contracts and reviews; disabled by default, separately authorized per assessment, and never coupled to infrastructure apply/deploy paths.
 
@@ -72,6 +72,6 @@ Both ARTEX repositories declare AGPL-3.0. This MTLI integration change is docume
 - No ARTEX runtime has been installed, configured, or executed by this MTLI change.
 - No targets have been scanned or contacted.
 - The md-zip format is documented at one pinned source revision but has no stable public schema version; compatibility must be explicitly pinned and re-assessed.
-- MTLI has an offline evidence-integrity verifier, but not a full evidence importer or end-to-end ARTEX interoperability.
+- MTLI has an offline evidence-integrity verifier and metadata-only envelope normalizer, but not a full semantic evidence importer or end-to-end ARTEX interoperability.
 - Snapshot identity is not recomputed by the MTLI verifier; the nested snapshot ID is only compared with `snapshot_id`.
 - No ARTEX source code is vendored.
