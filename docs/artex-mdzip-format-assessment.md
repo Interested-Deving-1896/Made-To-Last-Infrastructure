@@ -70,7 +70,7 @@ MTLI now has an independently authored, standard-library-only verifier at `src/m
 
 The verifier intentionally reports `snapshot_identity: not_recomputed`. ARTEX's snapshot identity is a Go JSON serialization hash whose compatibility depends on exact field ordering, omission, and normalization behavior. MTLI does not claim to reproduce it. Unknown additive snapshot fields are tolerated but do not become independently verified identity fields.
 
-The verifier is an integrity checker, not yet a full importer. It does not normalize finding records into a durable MTLI evidence envelope, decide whether a finding is true, prove completeness/authenticity of the original capture, interpret scope as authorization, or trigger remediation. It never contacts ARTEX or a target, executes archive content, launches containers, or mutates infrastructure.
+The verifier is paired with a metadata-only normalizer at `src/mtli/adapters/artex/importer.py` and schema at `schemas/artex-evidence-envelope.schema.json`. The normalizer emits report digests and selected binding metadata, while excluding raw request/response bodies, HTTP headers, full URLs, and report contents. It rejects an externally pinned archive digest mismatch. It does not decide whether a finding is true, prove completeness/authenticity of the original capture, recompute ARTEX snapshot identity, interpret scope as authorization, or trigger remediation. It never contacts ARTEX or a target, executes archive content, launches containers, or mutates infrastructure.
 
 ## Validation and remaining gates
 
