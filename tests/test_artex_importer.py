@@ -11,10 +11,10 @@ from mtli.adapters.artex.mdzip import ArtexExportError
 
 
 def make_archive(path, with_binding=True):
-    request = b"GET /private HTTP/1.1\\r\\nAuthorization: Bearer secret\\r\\n"
-    response = b"HTTP/1.1 200 OK\\r\\nSet-Cookie: private=secret\\r\\n"
-    req_head = "GET /private HTTP/1.1\\r\\nAuthorization: Bearer secret\\r\\n"
-    resp_head = "HTTP/1.1 200 OK\\r\\nSet-Cookie: private=secret\\r\\n"
+    request = b"GET /private HTTP/1.1\r\nAuthorization: Bearer secret\r\n"
+    response = b"HTTP/1.1 200 OK\r\nSet-Cookie: private=secret\r\n"
+    req_head = "GET /private HTTP/1.1\r\nAuthorization: Bearer secret\r\n"
+    resp_head = "HTTP/1.1 200 OK\r\nSet-Cookie: private=secret\r\n"
     snapshot_id = "a" * 64
     manifest = {
         "id": "11", "finding_id": "7", "snapshot_id": snapshot_id,
@@ -36,8 +36,8 @@ def make_archive(path, with_binding=True):
             archive.writestr(prefix + "manifest.json", json.dumps(manifest))
             archive.writestr(prefix + "request.bin", request)
             archive.writestr(prefix + "response.bin", response)
-            archive.writestr(prefix + "request.http", req_head.rstrip("\\r\\n").encode() + b"\\n\\n" + request)
-            archive.writestr(prefix + "response.http", resp_head.rstrip("\\r\\n").encode() + b"\\n\\n" + response)
+            archive.writestr(prefix + "request.http", req_head.rstrip("\r\n").encode() + b"\n\n" + request)
+            archive.writestr(prefix + "response.http", resp_head.rstrip("\r\n").encode() + b"\n\n" + response)
 
 
 class ArtexImporterTests(unittest.TestCase):
@@ -53,7 +53,7 @@ class ArtexImporterTests(unittest.TestCase):
             for secret in ("Bearer secret", "Set-Cookie", "user:password", "token=secret", "Secret report body", "/private"):
                 self.assertNotIn(secret, serialized)
             binding = envelope["evidence_bindings"][0]
-            self.assertEqual(binding["request_body_bytes"], len(b"GET /private HTTP/1.1\\r\\nAuthorization: Bearer secret\\r\\n"))
+            self.assertEqual(binding["request_body_bytes"], len(b"GET /private HTTP/1.1\r\nAuthorization: Bearer secret\r\n"))
             self.assertNotIn("url", binding)
 
     def test_rejects_mismatched_external_archive_pin(self):
