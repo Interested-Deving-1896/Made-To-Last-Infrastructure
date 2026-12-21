@@ -20,6 +20,8 @@ def import_mdzip_metadata(path, expected_sha256=None, limits=None):
     and arbitrary manifest fields are deliberately not copied into the result.
     """
     verification = verify_mdzip(path, expected_sha256=expected_sha256, limits=limits)
+    if verification["outcome"] == "fail":
+        raise ArtexExportError("external archive digest pin does not match")
     findings = []
     with zipfile.ZipFile(path, "r") as archive:
         names = archive.namelist()
