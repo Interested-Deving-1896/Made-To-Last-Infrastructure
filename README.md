@@ -36,7 +36,7 @@ AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integra
 
 ## Current status
 
-This is the initial foundation scaffold with BDFS offline adapter prototypes and an ARTEX `md-zip` offline evidence-integrity verifier pinned to one inspected ARTEX commit. The ARTEX verifier does not yet normalize findings into a durable MTLI evidence envelope, recompute ARTEX snapshot identity, or establish evidence completeness/authenticity. The repository does not claim that AICE interfaces, full BDFS interoperability, full ARTEX evidence import, or end-to-end deployment workflows are implemented or validated.
+This is the initial foundation scaffold with BDFS offline adapter prototypes and an ARTEX `md-zip` offline evidence-integrity verifier pinned to one inspected ARTEX commit. The ARTEX adapter now normalizes verified exports into a versioned, metadata-only MTLI evidence envelope. It omits raw bodies, HTTP headers, full URLs, and report contents; it still does not recompute ARTEX snapshot identity or establish evidence completeness/authenticity. The repository does not claim that AICE interfaces, full BDFS interoperability, full ARTEX evidence import, or end-to-end deployment workflows are implemented or validated.
 
 See [Architecture](architecture/README.md), [Component Registry](components/registry.json), [Integration Contract](docs/integration-contract.md), [ARTEX Integration Contract](docs/artex-integration-contract.md), [ARTEX md-zip Format Assessment](docs/artex-mdzip-format-assessment.md), [Source Inventory](docs/source-inventory.md), and [Governance](governance/README.md).
 
