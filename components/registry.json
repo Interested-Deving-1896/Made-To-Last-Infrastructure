@@ -24,7 +24,7 @@
       "status": "read-only-adapter-prototype",
       "implementation_verified": false,
       "license": "conflicting-metadata-review-required",
-      "notes": "MTLI has an independently authored offline adapter for the documented BDFS directory-tree manifest v1.0 contract. This does not verify full BDFS implementation or end-to-end interoperability. The root MIT LICENSE conflicts with the REUSE blanket GPL-3.0-only declaration; no source or schema is vendored."
+      "notes": "MTLI has independently authored offline adapters for the documented BDFS directory-tree manifest v1.0 and selected filesystem-hierarchy, Linux-distribution, and Linux-kernel profile documents. These validate bounded structural metadata only; they do not verify full BDFS implementation or end-to-end interoperability. The root MIT LICENSE conflicts with the REUSE blanket GPL-3.0-only declaration; no source or schema is vendored."
     },
     {
       "id": "artex",
@@ -32,11 +32,11 @@
       "role": "security-assessment-and-evidence",
       "canonical_repository": "https://github.com/Interested-Deving-1896/ARTEX",
       "default_branch": "main",
-      "integration_mode": "contract-first",
-      "status": "reference-only-contract-discovery",
+      "integration_mode": "offline-evidence-verifier",
+      "status": "offline-integrity-verifier-prototype",
       "implementation_verified": false,
       "license": "AGPL-3.0",
-      "notes": "Optional, independently operated AI-assisted penetration-testing and evidence platform. Upstream is https://github.com/BaaRai/ARTEX. The fork and upstream main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. MTLI has documentation only: no ARTEX code, schema, binary, or runtime is integrated; no target execution is enabled. An offline evidence adapter requires a documented/versioned export contract and security/license review."
+      "notes": "Optional, independently operated AI-assisted penetration-testing and evidence platform. Upstream is https://github.com/BaaRai/ARTEX. The fork and upstream main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. MTLI independently implements an offline, read-only verifier for the source-revision-pinned md-zip export format; this is not a full evidence importer or runtime integration. No ARTEX code, schema, binary, or runtime is integrated; no target execution is enabled."
     }
   ]
 }
