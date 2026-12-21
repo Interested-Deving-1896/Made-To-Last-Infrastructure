@@ -6,6 +6,8 @@ import tempfile
 import unittest
 import zipfile
 
+from jsonschema import Draft202012Validator
+
 from mtli.adapters.artex.importer import import_mdzip_metadata
 from mtli.adapters.artex.mdzip import ArtexExportError
 
@@ -46,6 +48,9 @@ class ArtexImporterTests(unittest.TestCase):
             path = pathlib.Path(directory) / "evidence.zip"
             make_archive(path)
             envelope = import_mdzip_metadata(path)
+            schema_path = pathlib.Path(__file__).parents[1] / "schemas" / "artex-evidence-envelope.schema.json"
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+            Draft202012Validator(schema).validate(envelope)
             self.assertEqual(envelope["source"]["verification_outcome"], "pass")
             self.assertEqual(envelope["summary"], {"report_count": 1, "binding_count": 1})
             self.assertEqual(envelope["privacy"]["mode"], "metadata-only")
