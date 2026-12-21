@@ -31,5 +31,6 @@ canonical repositories; they are not copies or submodules.
 - [ ] Confirm BDFS file-level licensing and reconcile MIT / REUSE metadata.
 - [ ] Obtain AICE contract direction and license clarification from maintainers.
 - [ ] Complete ARTEX AGPL-3.0 compatibility review before any code reuse, linking, or distribution.
-- [ ] Complete ARTEX evidence-envelope normalization and cross-verifier interoperability before describing the verifier as a full importer.
+- [x] Add a versioned metadata-only ARTEX evidence-envelope normalizer with schema validation and privacy-focused synthetic tests.
+- [ ] Complete semantic finding import and cross-verifier interoperability before describing the adapter as a full importer.
 - [ ] Add further BDFS adapters only after independent compatibility fixtures and review.
