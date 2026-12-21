@@ -36,7 +36,7 @@
       "status": "offline-integrity-verifier-prototype",
       "implementation_verified": false,
       "license": "AGPL-3.0",
-      "notes": "Optional, independently operated AI-assisted penetration-testing and evidence platform. Upstream is https://github.com/BaaRai/ARTEX. The fork and upstream main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. MTLI independently implements an offline, read-only verifier for the source-revision-pinned md-zip export format; this is not a full evidence importer or runtime integration. No ARTEX code, schema, binary, or runtime is integrated; no target execution is enabled."
+      "notes": "Optional, independently operated AI-assisted penetration-testing and evidence platform. Upstream is https://github.com/BaaRai/ARTEX. The fork and upstream main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. MTLI independently implements an offline, read-only verifier and metadata-only evidence-envelope normalizer for the source-revision-pinned md-zip export format; this is not a full semantic importer or runtime integration. No ARTEX code, schema, binary, or runtime is integrated; no target execution is enabled."
     }
   ]
 }
