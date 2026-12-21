@@ -50,9 +50,11 @@ jobs:
 
           schema = json.loads(Path("schemas/component.schema.json").read_text(encoding="utf-8"))
           registry = json.loads(Path("components/registry.json").read_text(encoding="utf-8"))
+          envelope_schema = json.loads(Path("schemas/artex-evidence-envelope.schema.json").read_text(encoding="utf-8"))
           Draft202012Validator.check_schema(schema)
           Draft202012Validator(schema).validate(registry)
-          print("Component registry conforms to its Draft 2020-12 schema.")
+          Draft202012Validator.check_schema(envelope_schema)
+          print("Component registry and ARTEX evidence-envelope schemas are valid Draft 2020-12 schemas.")
           PY
 
       - name: Run offline tests
