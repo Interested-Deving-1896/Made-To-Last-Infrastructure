@@ -9,7 +9,7 @@ This document records a source-level assessment of the ARTEX findings Markdown-Z
 - Inspected commit: `2da648a86574281a769bf7016abb595cc202842f`
 - License declared by both repositories: AGPL-3.0
 - Assessment date: 2026-12-19
-- Status: an independently authored MTLI offline evidence-integrity verifier is implemented; full evidence import and semantic normalization are not implemented.
+- Status: an independently authored MTLI offline evidence-integrity verifier and metadata-only envelope normalizer are implemented as prototypes; full semantic evidence import and cross-verifier interoperability are not implemented.
 
 The maintained fork and upstream `main` refs were previously compared identical at this SHA. Re-check the fork/upstream comparison before adopting a later revision.
 
@@ -80,7 +80,7 @@ Remaining work:
 
 - Compare MTLI results against ARTEX's verifier on sanitized synthetic fixtures, without executing ARTEX or contacting targets.
 - Added synthetic hostile-input coverage for duplicate manifest JSON keys, incomplete binding directories, rendered-header mismatch, and archive byte/entry-count limits. Corrupt ZIP member CRC rejection is now covered by a synthetic offline test; finer resource-limit boundary cases and broader adversarial coverage remain follow-up work.
-- Add a durable MTLI evidence envelope and explicit redaction policy before calling this an importer.
+- Validate the metadata-only envelope against its schema in CI and expand hostile-input tests.
 - Re-assess the maintained fork revision before supporting later export changes; the current implementation is intentionally tied to the inspected source format.
 - Complete AGPL-3.0 compatibility review before copying or linking any ARTEX implementation code. This verifier is independently authored and does not copy ARTEX code.
 - Obtain independent review before declaring the adapter interoperable or enabling any optional runtime connection.
