@@ -53,6 +53,12 @@ def import_mdzip_metadata(path, expected_sha256=None, limits=None):
                 "response_body_sha256": snapshot["resp_hash"],
                 "response_body_bytes": snapshot["resp_len"],
             })
+    current_digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            current_digest.update(chunk)
+    if current_digest.hexdigest() != verification["archive_sha256"]:
+        raise ArtexExportError("archive changed between verification and normalization")
     return {
         "schema_version": "1.0.0",
         "source": {
