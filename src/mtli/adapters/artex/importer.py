@@ -64,6 +64,8 @@ def import_mdzip_metadata(path, expected_sha256=None, limits=None):
         "source": {
             "system": "ARTEX",
             "format": "md-zip",
+            "verification_profile": "mtli-mdzip-subset-v1",
+            "upstream_verifier_parity": "not-established",
             "source_revision": ARTEX_SOURCE_REVISION,
             "archive_sha256": verification["archive_sha256"],
             "verification_outcome": verification["outcome"],
@@ -87,6 +89,7 @@ def import_mdzip_metadata(path, expected_sha256=None, limits=None):
             "Integrity checks do not establish capture authenticity or finding correctness.",
             "Finding completeness is not established by the contents of this archive.",
             "Snapshot identity is not recomputed by this MTLI importer.",
+            "The MTLI verification profile is a conservative subset; parity with the pinned ARTEX verifier is not established.",
             "Imported scope and findings are not authorization to assess or remediate targets.",
         ],
     }
