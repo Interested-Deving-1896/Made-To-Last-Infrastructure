@@ -86,3 +86,24 @@ Remaining work:
 - Obtain independent review before declaring the adapter interoperable or enabling any optional runtime connection.
 
 No ARTEX runtime was installed or executed for this assessment. No targets were scanned or contacted. No ARTEX source code was copied into MTLI.
+
+
+## Cross-verifier compatibility audit (2026-12-22)
+
+The pinned ARTEX verifier source at `evidence/exportverify/verify.go` was inspected directly after the initial MTLI implementation. This source-level comparison is not a runtime cross-verification: the ARTEX Go verifier was not built or executed, and no ARTEX code was copied into MTLI.
+
+| Area | ARTEX verifier at the pinned revision | Current MTLI verifier | Consequence |
+|---|---|---|---|
+| Grouped exports | Accepts evidence paths with parent grouping directories, provided the final path segments are `evidence/<finding_id>/<binding_id>/<known-file>`. | Requires the evidence directory at archive root with exactly four path segments. | Some valid grouped ARTEX exports are outside the current MTLI compatibility subset. |
+| ZIP container | Performs a preflight check, requires a regular file, and refuses ZIP64, multi-disk archives, prepended/trailing bytes, and unsupported central-directory layouts. | Uses Python's ZIP reader and its own path/member/size checks; it does not reproduce all ARTEX preflight refusal rules. | Acceptance/refusal parity is not established for adversarial or unusual ZIP containers. |
+| Snapshot identity | Recomputes the snapshot identity when all snapshot fields are recognized; reports when unknown fields prevent recomputation. | Checks only that top-level `snapshot_id` equals nested `snapshot.id`; always reports identity as not recomputed. | MTLI can accept metadata that ARTEX would reject for a known-field identity mismatch. This is a material interoperability gap. |
+| Result model | Separates refused inputs, failed checks, report-only exports, and passing exports; reports per-binding consistency and bounded failure details. | Raises an exception for malformed inputs and returns a simpler archive-level outcome. | The result APIs are intentionally not drop-in equivalents. |
+| Evidence content | Checks body bytes, rendered attachments, CRC/read failures, and the recognized snapshot identity. | Checks body bytes, rendered attachments, and ZIP read/CRC failures, but not snapshot identity. | Internal content checks overlap, but do not constitute full verifier parity. |
+
+### Compatibility decision
+
+The MTLI verifier remains a conservative, source-revision-pinned subset and must not be described as equivalent to ARTEX's verifier. Before claiming cross-verifier compatibility, add sanitized synthetic fixtures that cover at least: (1) grouped evidence paths; (2) known-field snapshot identity mismatch; (3) unknown additive snapshot fields; (4) ZIP64 and non-canonical central-directory refusal; and (5) report-only exports. Run the same fixtures through the pinned ARTEX verifier and MTLI in an isolated offline test harness, then compare normalized outcomes without requiring identical diagnostics.
+
+Snapshot-identity parity is deliberately deferred. The upstream verifier implementation is AGPL-3.0; do not copy, vendor, link, or translate its implementation into MTLI until the project has completed its licensing review. Any future independent implementation needs a documented field/serialization contract, independent tests, and reviewer confirmation that its provenance and licensing are acceptable.
+
+Until these gates are met, the metadata-only envelope's `verification_outcome` means only that the current MTLI subset passed. It must not be interpreted as ARTEX-verifier parity or as semantic validation of a finding.
