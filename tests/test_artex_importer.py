@@ -52,6 +52,8 @@ class ArtexImporterTests(unittest.TestCase):
             schema = json.loads(schema_path.read_text(encoding="utf-8"))
             Draft202012Validator(schema).validate(envelope)
             self.assertEqual(envelope["source"]["verification_outcome"], "pass")
+            self.assertEqual(envelope["source"]["verification_profile"], "mtli-mdzip-subset-v1")
+            self.assertEqual(envelope["source"]["upstream_verifier_parity"], "not-established")
             self.assertEqual(envelope["summary"], {"report_count": 1, "binding_count": 1})
             self.assertEqual(envelope["privacy"]["mode"], "metadata-only")
             serialized = json.dumps(envelope)
