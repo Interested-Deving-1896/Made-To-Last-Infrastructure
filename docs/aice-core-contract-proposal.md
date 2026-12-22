@@ -1,8 +1,12 @@
 # AICE Core Contract Proposal (MTLI-side)
 
-**Status:** proposal for maintainer review; not an existing AICE API or an upstream commitment.
+**Status:** MTLI discussion proposal; not an accepted AICE API or an upstream commitment.
 
-AICE currently publishes only a project-identification README. MTLI therefore records the following proposed minimum contracts as a discussion artifact. They must not be treated as implemented or stable until AICE maintainers accept, version, and publish them in AICE itself.
+## Upstream status observed (2026-12-22)
+
+The AICE `main` branch still contains only a project-identification README. However, AICE now has an open, unmerged [PR #2](https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine/pull/2) at head `07fb3f5e1d79c111d3eeb9438c9381f7e0f268097af782cf7aea1227e02a69ad`. That candidate adds a shared-core/profile architecture note, a Draft 2020-12 profile schema, and initial OSP/OOC/FSA profile fixtures. The PR explicitly labels those profiles `fixture` and disclaims operational maturity. Its schema and architecture are useful candidate inputs for MTLI review, but remain unmerged and unaccepted; they do not define the execution, plan, policy, authorization, or result contracts proposed below. The AICE repository currently has no declared repository license in GitHub metadata, so licensing must be clarified before reuse or redistribution.
+
+The following minimum contract surfaces remain an MTLI discussion proposal. They must not be treated as implemented or stable until AICE maintainers accept, version, and publish normative artifacts in AICE itself.
 
 ## Design goals
 
