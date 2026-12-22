@@ -21,6 +21,8 @@
       "required": [
         "system",
         "format",
+        "verification_profile",
+        "upstream_verifier_parity",
         "source_revision",
         "archive_sha256",
         "verification_outcome",
@@ -33,6 +35,12 @@
         },
         "format": {
           "const": "md-zip"
+        },
+        "verification_profile": {
+          "const": "mtli-mdzip-subset-v1"
+        },
+        "upstream_verifier_parity": {
+          "const": "not-established"
         },
         "source_revision": {
           "type": "string",
