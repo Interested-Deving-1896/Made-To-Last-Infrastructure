@@ -11,9 +11,9 @@
 
 1. Open a scoped proposal with rationale, impact, affected contracts, and source provenance.
 2. Implement on a dedicated feature branch.
-3. Validate with offline tests, fixtures, static checks, and review.
-4. Open a draft pull request for review.
-5. Merge only after the required review and authorization.
+3. Validate with offline tests, fixtures, and static checks.
+4. Open a draft pull request to record the proposed change and validation evidence.
+5. Keep merge authorization separate from development authorization; this project phase does not authorize merging.
 6. Treat live operations, publishing, deployment, credential changes, and downstream propagation as separate authorization decisions.
 
 ## Default-deny operational boundary
@@ -30,6 +30,6 @@ Documentation, schemas, synthetic fixtures, deterministic local code, and pull-r
 
 Secrets must not be committed. Use least privilege and explicit, auditable approvals for any future operational execution.
 
-## Review
+## Review-requirement deferral
 
-The contributor should review their own contribution to understand and verify it. Additional human or automated reviewers may be requested separately; self-review does not replace required independent review or repository protection rules.
+By project direction, all review requirements are deferred for the current development phase. No independent reviewer identity or reviewer request is required to continue scoped development. Contributors should still perform technical self-checks and report validation honestly, but those checks are not represented as independent approval. This deferral does not approve a change, waive any future review decision, override repository protection settings, or authorize merging. Review requirements can be reinstated by a later explicit project decision.
