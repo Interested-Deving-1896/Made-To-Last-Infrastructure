@@ -64,7 +64,7 @@ Both ARTEX repositories declare AGPL-3.0. This MTLI integration change is docume
 2. **Contract discovery:** source-level discovery is complete for `md-zip` at the pinned revision; no stable public schema version is claimed.
 3. **Offline integrity verifier (implemented):** independently authored MTLI verifier with bounded ZIP handling, manifest/path checks, body digest/length checks, rendered-header checks, optional archive digest pinning, and synthetic tests.
 4. **Metadata-only normalization (implemented as prototype):** emit a versioned envelope with report digests and selected evidence metadata while excluding raw bodies, headers, full URLs, and report contents. Validate the envelope schema and keep semantic import and cross-verifier interoperability as separate gates.
-5. **Compatibility and security review:** independently review license implications, target-scope handling, sandbox/egress assumptions, and evidence integrity.
+5. **Compatibility and security review (deferred):** project direction defers review requirements for this development phase. License implications, target-scope handling, sandbox/egress assumptions, and evidence integrity remain documented decision areas; deferral is not a finding of approval or readiness.
 6. **Optional runtime integration:** only after stable contracts and reviews; disabled by default, separately authorized per assessment, and never coupled to infrastructure apply/deploy paths.
 
 ## Current limitations
