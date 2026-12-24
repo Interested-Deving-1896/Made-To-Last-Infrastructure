@@ -11,9 +11,9 @@ MTLI coordinates reusable infrastructure capabilities while preserving the indep
 | Agnostic core | [Agnostic-Infrastructure-Core-Engine (AICE)](https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine) | Intended home for platform-neutral concepts, contracts, and orchestration boundaries. Its implementation scope is to be specified and validated before adoption. |
 | First implementation | [btrfs-dwarfs-framework (BDFS)](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework) | Filesystem and Linux infrastructure implementation, including BTRFS/DwarFS capabilities and its existing kernel, userspace, integration, packaging, schema, and test areas. |
 | Security assurance | [ARTEX](https://github.com/Interested-Deving-1896/ARTEX) | Optional, separately operated security-assessment and evidence source. MTLI includes an offline, read-only verifier and metadata-only evidence-envelope normalizer for ARTEX's pinned `md-zip` format; no target execution or infrastructure mutation is enabled. |
-| Assembly and governance | [fork-sync-all (FSA)](https://github.com/Interested-Deving-1896/fork-sync-all) | Repository lifecycle and contribution automation, subject to its authorization gates. |
+| Community and social infrastructure | [Men's Shed Community Building](https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building) | Independent, Cowichan Valley community-building project covering participation, skills-sharing, member-led projects, facilities, partnerships, governance, accessibility, and sustainability. MTLI records a planning-level integration only; local authorization and operational facts remain unverified. |\n| Assembly and governance | [fork-sync-all (FSA)](https://github.com/Interested-Deving-1896/fork-sync-all) | Repository lifecycle and contribution automation, subject to its authorization gates. |
 
-AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integrates them through documented contracts, source references, and versioned component metadata—not by copying their full histories or silently vendoring their code.
+AICE, BDFS, ARTEX, and Men's Shed Community Building remain independently maintained repositories. MTLI integrates them through documented contracts, source references, and versioned component metadata—not by copying their full histories or silently vendoring their code. The Men's Shed workstream is a community/social-infrastructure programme reference, not a technical engine; its current foundation and DRIPA/accessibility proposals remain unmerged draft PRs, and no endorsement or operational relationship with the Cowichan Men's Shed is implied.
 
 ## Repository map
 
@@ -23,7 +23,7 @@ AICE, BDFS, and ARTEX remain independently maintained repositories. MTLI integra
 - `schemas/` — schemas for component metadata and future interfaces.
 - `src/mtli/adapters/` — independently authored offline component adapters.
 - `tests/` — lightweight validation of repository-owned metadata and adapters.
-- `governance/` — change control, provenance, and safety boundaries.
+- `governance/` — change control, provenance, and safety boundaries.\n\nThe [Men's Shed Community Building Integration Contract](docs/mens-shed-community-building-integration.md) defines the proposed community/social-infrastructure relationship, local authority and consent boundaries, Indigenous engagement safeguards, privacy, safety, and staged adoption gates.
 
 ## Design principles
 
