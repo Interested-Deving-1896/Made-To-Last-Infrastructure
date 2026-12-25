@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Made-To-Last-Infrastructure/blob/main/schemas/artex-evidence-envelope.schema.json",
+  "title": "MTLI ARTEX Metadata-Only Evidence Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "summary",
+    "findings",
+    "evidence_bindings",
+    "privacy",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "system",
+        "format",
+        "verification_profile",
+        "upstream_verifier_parity",
+        "source_revision",
+        "archive_sha256",
+        "verification_outcome",
+        "external_digest_pin",
+        "snapshot_identity_recomputed"
+      ],
+      "properties": {
+        "system": {
+          "const": "ARTEX"
+        },
+        "format": {
+          "const": "md-zip"
+        },
+        "verification_profile": {
+          "const": "mtli-mdzip-subset-v1"
+        },
+        "upstream_verifier_parity": {
+          "const": "not-established"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_outcome": {
+          "enum": [
+            "pass",
+            "no-bound-traffic"
+          ]
+        },
+        "external_digest_pin": {
+          "enum": [
+            "matched",
+            "absent"
+          ]
+        },
+        "snapshot_identity_recomputed": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "report_count",
+        "binding_count"
+      ],
+      "properties": {
+        "report_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binding_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "report_sha256"
+        ],
+        "properties": {
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "binding_id",
+          "snapshot_id",
+          "request_body_sha256",
+          "request_body_bytes",
+          "response_body_sha256",
+          "response_body_bytes"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "binding_id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "captured_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "content_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request_body_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "request_body_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "response_body_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "response_body_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "mode",
+        "raw_bodies_included",
+        "http_headers_included",
+        "full_urls_included",
+        "report_contents_included"
+      ],
+      "properties": {
+        "mode": {
+          "const": "metadata-only"
+        },
+        "raw_bodies_included": {
+          "const": false
+        },
+        "http_headers_included": {
+          "const": false
+        },
+        "full_urls_included": {
+          "const": false
+        },
+        "report_contents_included": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
