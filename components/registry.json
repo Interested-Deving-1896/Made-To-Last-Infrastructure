@@ -37,6 +37,18 @@
       "implementation_verified": false,
       "license": "AGPL-3.0",
       "notes": "Optional, independently operated AI-assisted penetration-testing and evidence platform. Upstream is https://github.com/BaaRai/ARTEX. The fork and upstream main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. MTLI independently implements an offline, read-only verifier and metadata-only evidence-envelope normalizer for the source-revision-pinned md-zip export format; this is not a full semantic importer or runtime integration. No ARTEX code, schema, binary, or runtime is integrated; no target execution is enabled."
+    },
+    {
+      "id": "mens-shed-community-building",
+      "name": "Men's Shed Community Building",
+      "role": "community-social-infrastructure",
+      "canonical_repository": "https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building",
+      "default_branch": "main",
+      "integration_mode": "governance-and-project-reference",
+      "status": "planning-reference",
+      "implementation_verified": false,
+      "license": "not-declared",
+      "notes": "Independent community-building project for the Cowichan Valley. Its substantive foundation and DRIPA/accessibility integration are currently in open draft PRs #1 and #2 and are not merged. MTLI provides a planning-level integration contract only; local Shed authority, member priorities, licensing, facilities, safety, partnerships, and any operational relationship remain unverified. No source or personal/cultural data is vendored."
     }
   ]
 }
