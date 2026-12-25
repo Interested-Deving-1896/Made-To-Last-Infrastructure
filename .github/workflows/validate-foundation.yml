@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - feat/mtli-foundation-aice-bdfs
 
 permissions:
   contents: read
