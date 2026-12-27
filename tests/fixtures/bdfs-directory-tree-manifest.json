@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "bdfs-fixture-001",
+  "root_kind": "repository-source",
+  "profile_id": "mtli-fixture",
+  "entries": [
+    {
+      "path": "README.md",
+      "type": "file",
+      "mode": "0644",
+      "size": 12,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "docs",
+      "type": "directory",
+      "mode": "0755"
+    },
+    {
+      "path": "docs/current",
+      "type": "symlink",
+      "mode": "0777",
+      "symlink_target": "../README.md"
+    }
+  ]
+}
