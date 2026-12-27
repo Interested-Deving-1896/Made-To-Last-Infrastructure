@@ -3,26 +3,75 @@
   "$id": "https://github.com/Interested-Deving-1896/Made-To-Last-Infrastructure/blob/main/schemas/component.schema.json",
   "title": "MTLI Component Registry",
   "type": "object",
-  "required": ["schema_version", "project", "components"],
+  "required": [
+    "schema_version",
+    "project",
+    "components"
+  ],
   "properties": {
-    "schema_version": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
-    "project": { "const": "Made-To-Last-Infrastructure" },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "project": {
+      "const": "Made-To-Last-Infrastructure"
+    },
     "components": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "role", "canonical_repository", "integration_mode", "status", "implementation_verified", "license"],
+        "required": [
+          "id",
+          "name",
+          "role",
+          "canonical_repository",
+          "integration_mode",
+          "status",
+          "implementation_verified",
+          "license"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          "name": { "type": "string", "minLength": 1 },
-          "role": { "type": "string", "minLength": 1 },
-          "canonical_repository": { "type": "string", "format": "uri" },
-          "default_branch": { "type": "string" },
-          "integration_mode": { "enum": ["contract-first", "adapter", "offline-evidence-verifier", "submodule", "vendored"] },
-          "status": { "type": "string" },
-          "implementation_verified": { "type": "boolean" },
-          "license": { "type": "string" },
-          "notes": { "type": "string" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonical_repository": {
+            "type": "string",
+            "format": "uri"
+          },
+          "default_branch": {
+            "type": "string"
+          },
+          "integration_mode": {
+            "enum": [
+              "contract-first",
+              "adapter",
+              "offline-evidence-verifier",
+              "submodule",
+              "vendored",
+              "governance-and-project-reference"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "implementation_verified": {
+            "type": "boolean"
+          },
+          "license": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       }

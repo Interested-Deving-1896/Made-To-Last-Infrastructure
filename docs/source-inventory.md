@@ -8,6 +8,7 @@ canonical repositories; they are not copies or submodules.
 | AICE | https://github.com/Interested-Deving-1896/Agnostic-Infrastructure-Core-Engine | Agnostic architectural foundation | The `main` branch currently contains only a project-identification README. Open, unmerged AICE PR #2 (head `07fb3f5e1d79c111d3eeb9438c9381f7e0f268097af782cf7aea1227e02a69ad`) proposes shared-core/profile architecture, a Draft 2020-12 profile schema, and OSP/OOC/FSA fixtures explicitly marked `fixture`; this is a candidate contract, not an accepted or operational interface. No execution/runtime API has been verified. GitHub reports no declared repository license; clarify before reuse or redistribution. MTLI therefore treats AICE as a contract-first foundation reference, not a working runtime dependency. |
 | BDFS | https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework | First concrete infrastructure implementation reference | The repository has a substantial source tree and publishes BDFS JSON Schemas, including the directory-tree manifest v1.0 contract. MTLI has independently implemented narrow read-only adapters for the directory-tree manifest and selected filesystem-hierarchy, Linux-distribution, and Linux-kernel profile documents. These validate bounded metadata, not full BDFS behavior. The root MIT LICENSE conflicts with the REUSE .reuse/dep5 blanket GPL-3.0-only declaration; see licensing-assessment.md. No BDFS source or schema is vendored. |
 | ARTEX | https://github.com/Interested-Deving-1896/ARTEX | Optional security-assessment and evidence component | Fork of https://github.com/BaaRai/ARTEX; both main refs compared identical at inspected commit 2da648a86574281a769bf7016abb595cc202842f. Both repositories declare AGPL-3.0. MTLI has an independently authored, offline/read-only integrity verifier and metadata-only evidence-envelope normalizer for the pinned md-zip export format. It is not a full semantic importer or runtime integration; no ARTEX source, schema, binary, runtime, or target execution is integrated. See artex-integration-contract.md and artex-mdzip-format-assessment.md. |
+| Men's Shed Community Building | https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building | Community and social infrastructure reference | The public main branch currently contains only a minimal README. Draft PR #1 proposes the Cowichan Men's Shed foundation, source register, roadmap, and safeguards; draft PR #2 proposes a DRIPA/accessibility bridge and is stacked on PR #1. Both are unmerged and neither establishes endorsement or an authorized relationship with the Shed. Repository metadata declares no license. MTLI adds only a planning-level integration contract; no project content, member data, cultural material, or creative assets are copied. Confirm local authority, source facts, and licensing before operational use or reuse. |
 
 ## Provenance rules
 
@@ -35,3 +36,11 @@ canonical repositories; they are not copies or submodules.
 - [x] Add a versioned metadata-only ARTEX evidence-envelope normalizer with schema validation and privacy-focused synthetic tests.
 - [ ] Complete semantic finding import and cross-verifier interoperability before describing the adapter as a full importer.
 - [ ] Add further BDFS adapters only after independent compatibility fixtures and review.
+
+## Men's Shed integration follow-up
+
+- [x] Register the community/social-infrastructure project as an independent planning reference.
+- [x] Add an MTLI integration contract covering local authority, member-led priorities, Indigenous engagement, accessibility, safety, privacy, and staged adoption.
+- [ ] Confirm the repository license before reusing or redistributing any project material.
+- [ ] Confirm the relationship and scope with authorized Cowichan Men's Shed representatives before operational or public representation.
+- [ ] Revisit the two upstream draft PRs after their status changes; do not treat them as adopted while unmerged.
