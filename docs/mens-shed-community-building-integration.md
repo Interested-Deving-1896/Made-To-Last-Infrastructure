@@ -13,12 +13,12 @@ This is a **peer workstream in MTLI's wider infrastructure portfolio**, not a lo
 
 ## 2. Source status and provenance
 
-At the time of this integration proposal, the canonical repository's main branch contains only a minimal README. Its substantive foundation and DRIPA/accessibility integration material are present in open draft PRs:
+The canonical repository's foundation and DRIPA/accessibility bridge proposals were merged on 2026-12-27:
 
-- [Men's Shed foundation PR #1](https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building/pull/1) proposes a foundation brief, source register, staged roadmap, and governance/safeguards.
-- [DRIPA and accessibility bridge PR #2](https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building/pull/2) is stacked on PR #1 and proposes a carefully bounded connection to FSA policy-reference work.
+- [Men's Shed foundation PR #1](https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building/pull/1) is merged and establishes the foundation brief, source register, staged roadmap, and governance/safeguards.
+- [DRIPA and accessibility bridge PR #2](https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building/pull/2) is merged and adds the bounded connection to FSA policy-reference work.
 
-Neither PR is merged. MTLI therefore records the project and its proposed workstreams as a planning reference; it does not claim the PR content is adopted, operational, or approved by the Cowichan Men's Shed.
+These repository merges establish the current source-document status only. They do not establish local Shed authorization, endorsement, an operational relationship, legal compliance, consultation, or adoption by Cowichan Men's Shed. MTLI therefore continues to record the workstream as a planning/reference integration.
 
 The project repository currently declares no license. No source files, policies, logos, photographs, member data, or other creative materials are copied into MTLI. Resolve licensing and provenance before any reuse or redistribution.
 
