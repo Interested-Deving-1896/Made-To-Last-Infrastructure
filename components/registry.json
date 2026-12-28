@@ -48,7 +48,7 @@
       "status": "planning-reference",
       "implementation_verified": false,
       "license": "not-declared",
-      "notes": "Independent community-building project for the Cowichan Valley. Its substantive foundation and DRIPA/accessibility integration are currently in open draft PRs #1 and #2 and are not merged. MTLI provides a planning-level integration contract only; local Shed authority, member priorities, licensing, facilities, safety, partnerships, and any operational relationship remain unverified. No source or personal/cultural data is vendored."
+      "notes": "Independent community-building project for the Cowichan Valley. Its foundation PR #1 and DRIPA/accessibility bridge PR #2 were merged in the canonical repository on 2026-12-27. These repository merges establish source-document status only; local Shed authority, endorsement, member priorities, licensing, facilities, safety, partnerships, and any operational relationship remain unverified. MTLI provides a planning-level integration contract only. No source or personal/cultural data is vendored."
     }
   ]
 }
