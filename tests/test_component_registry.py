@@ -35,6 +35,19 @@ class ComponentRegistryTests(unittest.TestCase):
         for component in self.registry["components"]:
             self.assertTrue(component["canonical_repository"].startswith("https://github.com/"))
 
+    def test_mens_shed_is_registered_as_unverified_planning_reference(self):
+        components = {item["id"]: item for item in self.registry["components"]}
+        shed = components["mens-shed-community-building"]
+        self.assertEqual(shed["role"], "community-social-infrastructure")
+        self.assertEqual(shed["integration_mode"], "governance-and-project-reference")
+        self.assertEqual(shed["status"], "planning-reference")
+        self.assertFalse(shed["implementation_verified"])
+        self.assertEqual(shed["license"], "not-declared")
+        self.assertEqual(
+            shed["canonical_repository"],
+            "https://github.com/Interested-Deving-1896/Men-s-Shed-Community-Building",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
