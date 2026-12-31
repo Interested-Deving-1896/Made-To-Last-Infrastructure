@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "open-collective-ipfs-filecoin-continuity.v1",
+  "funding_model": {
+    "platform_entity": "Open Collective platform",
+    "fiscal_host_entity": "Open Source Collective (separate organization)",
+    "project_legal_entity": null,
+    "acceptance_state": "unknown",
+    "fees_state": "unverified"
+  },
+  "archive_layers": [
+    {
+      "provider": "IPFS",
+      "layer_role": "content_addressing",
+      "durability_claim": "none",
+      "verification_state": "not_verified",
+      "write_enabled": false,
+      "retention_evidence": []
+    },
+    {
+      "provider": "Filecoin",
+      "layer_role": "storage_market",
+      "durability_claim": "contracted_storage",
+      "verification_state": "not_verified",
+      "write_enabled": false,
+      "retention_evidence": []
+    },
+    {
+      "provider": "Lotus",
+      "layer_role": "storage_node",
+      "durability_claim": "local_storage",
+      "verification_state": "not_verified",
+      "write_enabled": false,
+      "retention_evidence": []
+    }
+  ],
+  "continuity": {
+    "redundancy_state": "not_assessed",
+    "retrieval_test_state": "not_run",
+    "renewal_state": "unknown",
+    "recovery_plan_state": "not_assessed"
+  },
+  "operational_boundary": {
+    "fundraising_enabled": false,
+    "payouts_enabled": false,
+    "paid_storage_enabled": false,
+    "publication_enabled": false,
+    "deletion_enabled": false
+  }
+}
