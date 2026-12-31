@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "canada.rtr.koho-dependency.v1",
+  "rail": {
+    "rail_id": "canada.rtr",
+    "jurisdiction": "CA",
+    "operator": "Payments Canada",
+    "status": "live"
+  },
+  "dependencies": [
+    {
+      "dependency_id": "koho-financial-inc",
+      "role": "indirect_settlement_participant",
+      "status": "active",
+      "evidence_state": "officially_documented",
+      "institution_number": "706",
+      "notes": "Indirect participant; settlement agent identity is not asserted by this profile."
+    }
+  ],
+  "resilience": {
+    "availability_model": "continuous",
+    "single_points_of_failure": [
+      "Settlement-agent dependency is not mapped in this fixture."
+    ],
+    "continuity_evidence": [],
+    "recovery_objectives": "unknown"
+  },
+  "evidence": [
+    {
+      "uri": "https://www.payments.ca/systems-services/payment-systems/real-time-rail-payment-system",
+      "source_class": "system_operator",
+      "accessed_at": "2026-12-30T00:00:00Z",
+      "effective_date": null
+    }
+  ],
+  "operational_boundary": {
+    "payment_execution_enabled": false,
+    "customer_data_ingestion_enabled": false,
+    "provider_mutations_enabled": false
+  }
+}
